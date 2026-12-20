@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solar Cleanup • POLISH TEST • Парная смена</title><style>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solar Cleanup • ARC TEST • Парная смена</title><style>
 *{box-sizing:border-box}body{margin:0;background:#100b15;color:#fff;font: bold 15px system-ui;overflow:hidden}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none;text-shadow:1px 2px #171223} .card{background:#fff5e3;color:#242033;border:3px solid #252033;border-radius:12px;padding:10px 16px;box-shadow:4px 5px #17122388;text-shadow:none}#heat{position:absolute;left:24px;top:35%;width:210px}progress{width:100%;height:13px;accent-color:#ff7734}#top{position:absolute;top:20px;left:50%;transform:translateX(-50%);text-align:center;letter-spacing:3px}#water{position:absolute;bottom:25px;left:24px;font-size:26px;color:#a8e7ff}#money{position:absolute;bottom:25px;right:24px;font-size:30px;color:#ffe29b}#slots{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:6px}.slot{padding:12px;background:#25223cdd;border:2px solid #e6dfce;border-radius:9px;text-align:center;min-width:76px}.active{background:#4945f5}#aim{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24px}#hint{position:absolute;bottom:115px;left:50%;transform:translateX(-50%);background:#20192cbb;padding:10px;border-radius:8px;text-align:center}#menu{position:fixed;inset:0;display:grid;place-items:center;background:#100b19aa;backdrop-filter:blur(8px)}#panel{width:min(850px,94vw);max-height:90vh;overflow:auto;padding:26px;background:#211c32;border:2px solid #f6dfb4;border-radius:20px;box-shadow:0 20px 80px #000}h1{font-size:52px;line-height:.95;margin:0 0 20px;color:#ffd082}button{background:#ffe0a2;color:#211c32;border:0;border-radius:9px;padding:13px 20px;font:inherit;cursor:pointer;margin:5px}small{color:#c6bdd6}#flash{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #ff3100;opacity:0}#panel{width:min(1100px,96vw);background:#101820;border:1px solid #536775;border-radius:12px;color:#e9f1f5}#panel h1{font-size:36px;color:#edf6ff;letter-spacing:2px}#panel button.catalog{display:inline-flex;vertical-align:top;flex-direction:column;text-align:left;width:calc(33.33% - 12px);min-height:180px;background:#202d38;color:#eef6ff;border:1px solid #4a6374;padding:12px;gap:7px}#panel button.catalog:hover{background:#304858;border-color:#8ce5ff} .catalog svg{width:100%;height:78px;background:radial-gradient(ellipse,#456071,#17232d);border-radius:5px}.catalog small{font-weight:400;color:#b9cbd6;line-height:1.35}.catalog strong{color:#8ce5ff} @media(max-width:650px){#panel button.catalog{width:calc(50% - 12px)}}#extra{position:absolute;top:78px;left:50%;transform:translateX(-50%);font:600 11px system-ui;letter-spacing:2px;background:#101820c9;padding:8px 14px;border:1px solid #536775;border-radius:4px}#heat{background:#101820d9;color:#edf6ff;border:1px solid #536775;box-shadow:none;border-radius:6px}#hint{font-weight:500;letter-spacing:.3px}#aim{font-size:17px}#panel button.catalog{transition:background .15s,transform .15s}#panel button.catalog:hover{transform:translateY(-2px)} 
 #menu{background:#03091691;backdrop-filter:blur(4px)}
 #panel{background:linear-gradient(120deg,#102439fa,#071122fa);border:1px solid #47728c;padding:32px;border-radius:20px}
@@ -168,7 +168,7 @@ function particle(p,v,steam=false){if(particles.length>500)return;let o
   v.addScaledVector(new V(.57,.33,-.74).projectOnPlane(p.clone().sub(center).normalize()),.66)
  }else o=mesh(new T.SphereGeometry(.038,5,4),new T.MeshBasicMaterial({color:0xbceeff,transparent:true,opacity:.8,depthWrite:false}),scene,p.x,p.y,p.z)
  o.castShadow=false;particles.push({o,v,life:steam?.86:.6,steam})}
-function spray(dt){if(water<=0)return;camera.getWorldDirection(aim);ray.set(camera.position,aim);let hit=surfaceHit();water=Math.max(0,water-dt*9);if(hit&&(orbit||hit.distance<30)){coolHit(hit.point,orbit?Math.min(25,1.5*level):2.4*level,dt*480);particle(wetPoint(hit.point),hit.point.clone().sub(center).normalize().multiplyScalar(1.7+Math.random()*1.25),true)}let origin=gun.localToWorld(new T.Vector3(0,0,-.96));link(origin,hit&&(orbit||hit.distance<30)?wetPoint(hit.point):camera.position.clone().addScaledVector(aim,9));for(let i=0;i<3;i++)particle(origin,aim.clone().multiplyScalar(orbit?180:24).add(new T.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(3)))}
+function spray(dt){if(water<=0)return;camera.getWorldDirection(aim);ray.set(camera.position,aim);let hit=surfaceHit();water=Math.max(0,water-dt*9);if(hit&&(orbit||hit.distance<30)){coolHit(hit.point,orbit?Math.min(25,1.5*level):2.4*level,dt*480);ventHit(hit.point,dt);particle(wetPoint(hit.point),hit.point.clone().sub(center).normalize().multiplyScalar(1.7+Math.random()*1.25),true)}let origin=gun.localToWorld(new T.Vector3(0,0,-.96));link(origin,hit&&(orbit||hit.distance<30)?wetPoint(hit.point):camera.position.clone().addScaledVector(aim,9));for(let i=0;i<3;i++)particle(origin,aim.clone().multiplyScalar(orbit?180:24).add(new T.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(3)))}
 const station=new T.Group();scene.add(station);station.visible=false;
 box(station,dark,0,-.3,0,160,.6,160);for(let x of [-12,12]){box(station,blue,x,2,0,5,4,8);for(let z of [-3,0,3])box(station,iceMat,x,2,z,5.1,.2,.3)}
 for(let x=-70;x<=70;x+=10){box(station,gold,x,.6,-78,.15,1.2,.15);box(station,gold,x,.6,78,.15,1.2,.15)}
@@ -185,7 +185,7 @@ const nearPod=()=>baseDistance()<(session&&orbit?6.4:5)
 const dockSpawn=()=>session?new V(slot?1.4:-1.4,1.7,1.5):new V(0,1.7,4)
 const globe=new T.Scene(),eye=new T.PerspectiveCamera(60,1,.1,1200)
 globe.background=new T.Color(0x040e1d)
-globe.add(ground.clone())
+const orbitStar=ground.clone();globe.add(orbitStar)
 function pin(parent,color,size){
  const o=mesh(new T.SphereGeometry(size,20,12),new T.MeshBasicMaterial({color}),parent,0,0,0)
  o.visible=false;return o
@@ -394,13 +394,13 @@ function mergeCell(k,v){
  data[k*4]=v;progressCell(k%N,k>>9,diff,false);tex.needsUpdate=true
 }
 function connect(join){
- let url=prompt('Адрес сервера',sessionStorage.polish18testURL||'http://localhost:8787')
+ let url=prompt('Адрес сервера',sessionStorage.arcTest19testURL||'http://localhost:8787')
  if(!url)return
  let code=join?prompt('Код смены')?.trim().toUpperCase():''
  if(join&&!code)return
- sessionStorage.polish18testURL=url
- if(!join||sessionStorage.polish18lastRoom!==code)sessionStorage.removeItem('polish18testID');sessionStorage.polish18testID??=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
- sessionStorage.polishLaunch=JSON.stringify({url,code,id:sessionStorage.polish18testID})
+ sessionStorage.arcTest19testURL=url
+ if(!join||sessionStorage.arcTest19lastRoom!==code)sessionStorage.removeItem('arcTest19testID');sessionStorage.arcTest19testID??=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+ sessionStorage.arcTestLaunch=JSON.stringify({url,code,id:sessionStorage.arcTest19testID})
  location.reload()
 }
 async function poll(){
@@ -415,7 +415,7 @@ async function poll(){
  if(x.mask){let m=atob(x.mask);for(let k=0;k<N*N;k++)mergeCell(k,m.charCodeAt(k))}
  else for(let [k,v] of x.delta)mergeCell(k,v)
  if(mark===sendMark){sendMark=null;if(x.mark)placeMark(new V().fromArray(x.mark))}
- slot=x.i;session.code=x.code;sessionStorage.polish18lastRoom=x.code;revision=x.rev
+ slot=x.i;session.code=x.code;sessionStorage.arcTest19lastRoom=x.code;revision=x.rev
  peerUpdate(x)
  statusBar.textContent='Смена '+x.code+' · '+(x.peer?'2/2':'1/2')+' · Капсула 0'+(slot+1)+' · G маячок'
  flightUI.firstElementChild.textContent='SOLAR OPERATIONS / CAPSULE 0'+(slot+1)
@@ -460,7 +460,7 @@ function syncWorld(){rocks.forEach(o=>o.visible=!orbit);ground.visible=true;hori
  capsule.quaternion.setFromUnitVectors(Y,orbit?Y:landing)
  }}
 function tangent(n){return new V(0,0,-1).applyQuaternion(new T.Quaternion().setFromUnitVectors(Y,n))}
-function finishFlight(){podSound('land');orbit=!orbit;driving=false;auto=false;heat=0;health=100;if(orbit)water=cap;pos.copy(dockSpawn());yaw=lastYaw=orbit?Math.PI:0;up.copy(landing);heading.copy(tangent(up));if(!orbit){walkSphere(heading,3);pos.x=up.x*R;pos.z=up.z*R}pitch=orbit?.08:-.35;car.visible=owned&&!orbit;if(!orbit){placeCar();arrangeIce();}rocks.forEach(o=>o.visible=true);velocity=0;flight=0;cinematic=null;exhaust.visible=false;flightUI.style.display='none';$('hud').style.visibility='visible';syncWorld();camera.position.copy(pos);if(orbit)camera.position.add(stationOffset);else camera.position.copy(pointAt(up,1.7));camera.rotation.set(pitch,yaw,0,'YXZ');if(!orbit)camera.quaternion.premultiply(bodyRotation());save();$('menu').style.display='grid';$('panel').innerHTML='<h1>ПРИБЫТИЕ</h1><p>Капсула приземлилась.</p><button id="resume">Выйти из капсулы</button>';$('resume').onclick=start;}
+function finishFlight(){podSound('land');orbit=!orbit;driving=false;auto=false;heat=0;health=100;if(orbit)water=cap;pos.copy(dockSpawn());yaw=lastYaw=orbit?Math.PI:0;up.copy(landing);heading.copy(tangent(up));if(!orbit){walkSphere(heading,3);pos.x=up.x*R;pos.z=up.z*R}pitch=orbit?.08:-.35;car.visible=owned&&!orbit;if(!orbit){placeCar();arrangeIce();revealVent()}rocks.forEach(o=>o.visible=true);velocity=0;flight=0;cinematic=null;exhaust.visible=false;flightUI.style.display='none';$('hud').style.visibility='visible';syncWorld();camera.position.copy(pos);if(orbit)camera.position.add(stationOffset);else camera.position.copy(pointAt(up,1.7));camera.rotation.set(pitch,yaw,0,'YXZ');if(!orbit)camera.quaternion.premultiply(bodyRotation());save();$('menu').style.display='grid';$('panel').innerHTML='<h1>ПРИБЫТИЕ</h1><p>Капсула приземлилась.</p><button id="resume">Выйти из капсулы</button>';$('resume').onclick=start;}
 function animateFlight(dt){let c=cinematic;c.t+=dt;let u=Math.min(1,c.t/10),e=u*u*(3-2*u);let A=pointAt(c.landing),B=stationOffset.clone().add(dock());let from=c.toSun?B:A,to=c.toSun?A:B;capsule.position.copy(from).lerp(to,e);let radial=A.clone().sub(center).normalize(),dest=B.clone().sub(center).normalize();let axis=radial.clone().cross(dest);if(axis.lengthSq()<1e-10)axis.set(1,0,0);axis.normalize();let t=c.toSun?1-e:e;let n=radial.clone().applyAxisAngle(axis,Math.acos(T.MathUtils.clamp(radial.dot(dest),-1,1))*t);capsule.position.copy(center).addScaledVector(n,T.MathUtils.lerp(A.distanceTo(center),B.distanceTo(center),t)+Math.sin(Math.PI*t)*95);let q=new T.Quaternion().setFromUnitVectors(Y,c.landing)
  capsule.quaternion.identity().slerp(q,1-t)
  gun.visible=pick.visible=exhaust.visible=false
@@ -475,7 +475,7 @@ function animateFlight(dt){let c=cinematic;c.t+=dt;let u=Math.min(1,c.t/10),e=u*
  camera.quaternion.slerp(viewQ,T.MathUtils.smoothstep(u,0,.24)*(1-T.MathUtils.smoothstep(u,.7,1)))
  for(let o of exhaust.children){let q=(c.t*2+o.userData.seed)%1;o.position.set(Math.sin(o.userData.seed*90)*q*.6,-q*5,Math.cos(o.userData.seed*90)*q*.6);o.scale.setScalar(1+q*2);o.material.opacity=(1-q)*.8*Math.sin(Math.PI*u)}$('flightStage').textContent=c.rescue?'ЭВАКУАЦИЯ · ПЕРЕГРЕВ':u<.2?'ВЗЛЁТ':u<.8?'ПЕРЕЛЁТ':'ПОСАДКА';$('flightInfo').textContent=(c.toSun?'СОЛНЦЕ':'АСТЕРОИДНАЯ БАЗА')+' / '+Math.round(capsule.position.distanceTo(to))+' м';$('flightProgress').value=u;$('flightWhite').style.opacity=0;renderer.render(scene,camera);if(u>=1)finishFlight();}
 
-const SAVE_FINAL_KEY='solarPolish18_14';
+const SAVE_FINAL_KEY='solarArcTest19';
 
 let finalPurchased=false, finalWon=false, finalWave=null;
 const finalPrice=1e15;
@@ -509,7 +509,7 @@ const descriptions={Spit:'Бесплатный плевок. Не расходу
 function icon(kind,i){let shapes={weapon:`<rect x="28" y="30" width="85" height="25" rx="8" fill="url(#m)"/><rect x="95" y="35" width="48" height="12" rx="3" fill="#91c8db"/><path d="M47 54h20l-7 22H43z" fill="#343d45"/><rect x="35" y="18" width="${25+i%5*7}" height="15" rx="7" fill="#58a9c5"/>`,vehicle:'<path d="M19 54V39h24l12-20h40l15 20h27v15z" fill="url(#m)"/><path d="M58 23h32l12 16H49z" fill="#8ac6de"/><circle cx="44" cy="56" r="13" fill="#151c23"/><circle cx="112" cy="56" r="13" fill="#151c23"/><circle cx="44" cy="56" r="6" fill="#9baab4"/><circle cx="112" cy="56" r="6" fill="#9baab4"/>',suit:'<path d="M53 22l-24 13 12 26 12-10v20h54V51l12 10 12-26-24-13z" fill="url(#m)"/><rect x="61" y="30" width="38" height="23" rx="5" fill="#69bcd8"/><path d="M67 42h26" stroke="white" stroke-width="3"/>',machine:'<rect x="35" y="54" width="90" height="13" rx="3" fill="#83949e"/><rect x="55" y="29" width="50" height="26" rx="4" fill="url(#m)"/><path d="M80 30L113 10" stroke="#a8d6e7" stroke-width="10"/><circle cx="80" cy="42" r="8" fill="#57d5ef"/>',station:'<ellipse cx="80" cy="65" rx="62" ry="10" fill="#435764"/><rect x="35" y="29" width="90" height="34" rx="7" fill="url(#m)"/><rect x="45" y="38" width="70" height="12" fill="#6dc2df"/><path d="M80 29V9m-15 0h30" stroke="#a5b9c3" stroke-width="4"/>',water:'<path d="M80 8C65 32 48 43 48 56a32 25 0 0 0 64 0C112 43 95 32 80 8" fill="#65c9f0"/>',flight:'<path d="M80 6Q110 25 99 59H61Q50 25 80 6" fill="url(#m)"/><circle cx="80" cy="32" r="11" fill="#72c9e8"/><path d="M69 61l11 18 11-18" fill="#ffb34e"/>'};return `<svg viewBox="0 0 160 85" aria-hidden="true"><defs><linearGradient id="m" x2="0" y2="1"><stop stop-color="#dce6e9"/><stop offset="1" stop-color="#536875"/></linearGradient></defs>${shapes[kind]||shapes.station}</svg>`}
 function decorate(title){let kind=({'ОРУЖИЕ':'weapon','СКАФАНДР':'suit','ТРАНСПОРТ':'vehicle','СТРОИТЕЛЬСТВО':'machine','АВАНПОСТЫ':'station'})[title];let main={flight:['flight','Перелёт между базой и Солнцем.'],refill:['water','Бесплатно заполнить бак водой.'],weapons:['weapon','Купить или выбрать оружие.'],suits:['suit','Улучшить защиту и способности.'],vehicles:['vehicle','Купить транспорт для тушения.'],build:['machine','Купить автоматические установки.'],stations:['station','Открыть удалённые точки снабжения.'],remote:['flight','Вызов капсулы клавишей C.']};document.querySelectorAll('#panel button').forEach((b,i)=>{if(!b.id.startsWith('item')&&!main[b.id])return;let label=b.textContent, name=label.split(' · ')[0].replace(/ ×\d+| \d+\/\d+/g,''),desc=main[b.id]?.[1]||descriptions[name]||(kind==='weapon'?'Оружие с увеличенной зоной охлаждения.':kind==='station'?'Точка снабжения и перемещения.':'Установка для автоматического охлаждения.');b.classList.add('catalog');b.innerHTML=icon(main[b.id]?.[0]||kind,i)+'<strong>'+label+'</strong><small>'+desc+'</small>'})}
 
-function menuPage(title,html){$('menu').style.display='grid';playing=false;document.exitPointerLock();$('panel').innerHTML=`<small>${creditLabel()} · SOLAR CLEANUP / 17 TEST</small><h1>${title}</h1>${html}<hr><button id="back">На базу / меню</button><button id="resume">Продолжить</button>`;$('back').onclick=shop;$('resume').onclick=start;decorate(title)}function buy(cost,fn){if(!infiniteCredits&&money<cost){msg('Недостаточно кредитов');let tip=document.createElement('div');tip.style.cssText='position:fixed;bottom:3%;left:50%;transform:translateX(-50%);background:#833520;padding:14px;border-radius:12px;z-index:99';tip.textContent='Не хватает '+fmt(cost-money);document.body.append(tip);setTimeout(()=>tip.remove(),1800);return}if(!infiniteCredits)money-=cost;fn();save()}function rows(arr,callback){arr.forEach((a,i)=>$('item'+i).onclick=()=>callback(a,i))}function weaponShop(){menuPage('ОРУЖИЕ',weapons.map((a,i)=>`<button id="item${i}">${a[0]} · ${unlocked.includes(i)?'Выбрать':fmt(a[1])}</button>`).join(''));rows(weapons,(a,i)=>{if(unlocked.includes(i)){weaponIndex=i;tool=2;save()}else buy(a[1],()=>{unlocked.push(i);weaponIndex=i;tool=2});weaponShop()})}function suitShop(){let a=Object.keys(limits);menuPage('СКАФАНДР',a.map((k,i)=>`<button id="item${i}">${k} ${suit[k]}/${limits[k]} · ${fmt(500*10**suit[k])}</button>`).join(''));rows(a,k=>{if(suit[k]<limits[k])buy(500*10**suit[k],()=>{suit[k]++;cap=45+80*suit['Bigger Tank'];if(owned)cap+=vehicles[vehicleIndex][3]});suitShop()})}function vehicleShop(){menuPage('ТРАНСПОРТ',vehicles.map((a,i)=>`<button id="item${i}">${a[0]} · ${fmt(a[1])}</button>`).join(''));rows(vehicles,(a,i)=>{buy(a[1],()=>{owned=true;vehicleIndex=i;vehicleSpeed=a[2];cap=45+80*suit['Bigger Tank']+a[3];car.visible=!orbit;placeCar();water=Math.min(cap,water)});vehicleShop()})}function stationShop(){menuPage('АВАНПОСТЫ',Array.from({length:5},(_,i)=>`<button id="item${i}">Станция ${i+1} · ${i<stationCount?'Открыта':fmt(i===0?0:672e6*5**(i-1))}</button>`).join(''));rows(Array(5).fill(0),(_,i)=>{if(i===stationCount)buy(i===0?0:672e6*5**(i-1),()=>stationCount++);if(i<stationCount){if(orbit){target.copy(northAt(Math.cos(i*1.25)*55,Math.sin(i*1.25)*55));travel(true);return}velocity=0;pos.set(Math.cos(i*1.25)*55,1.7,Math.sin(i*1.25)*55);resetSurface(pos.x,pos.z);pos.y=1.7;water=cap;heat=0;health=100;start()}else stationShop()})}function spit(dt){spitTime-=dt;if(spitTime>0)return;spitTime=.65;camera.getWorldDirection(aim);ray.set(camera.position,aim);let h=surfaceHit();if(h&&!orbit&&h.distance<12){let x=orbit?(h.uv.x-.5)*S:h.point.x,z=orbit?(.5-h.uv.y)*S:h.point.z;coolHit(h.point,3.25,490);particle(h.point,new T.Vector3(0,2,0),true);if(!achievements.includes('Spat on the Sun'))achievements.push('Spat on the Sun')}}function advancedSpray(dt){if(!driving&&weaponIndex===0){spit(dt);return}let w=weapons[weaponIndex];level=Math.max(1,w[2]/2)*(1+suit.Pressure*.2);if(!driving&&water<=0)return;let before=water;spray(dt);if(!driving)water=Math.max(0,before-dt*w[3]);if(weaponIndex>=7&&!orbit){camera.getWorldDirection(aim);ray.set(camera.position,aim);let h=surfaceHit();if(h&&h.distance<60)coolHit(h.point,Math.min(40,w[2]/2),dt*200)}}function automationTick(dt){saveTime+=dt;if(saveTime>8){saveTime=0;save()}}let resetting=false;function save(){if(session||resetting||finalWave||$('homeSun')&&!playing&&$('menu').style.display!=='none')return;try{localStorage.setItem('solarPolish18_14',JSON.stringify({paths,levels,units,stats16,routeBend,valves,connected,priority,split,completed,stage,mined,stock,ice,finalPurchased,finalWon,money,suit,weaponIndex,unlocked,remote,vehicleIndex,stationCount,builds,automationOff,giant,starChoice,achievements,mask:btoa(Array.from({length:N*N},(_,i)=>String.fromCharCode(data[i*4])).join(''))}))}catch(e){msg('Ошибка записи сохранения')}}function newShift(){if(session)return location.reload();
+function menuPage(title,html){$('menu').style.display='grid';playing=false;document.exitPointerLock();$('panel').innerHTML=`<small>${creditLabel()} · SOLAR CLEANUP / 17 TEST</small><h1>${title}</h1>${html}<hr><button id="back">На базу / меню</button><button id="resume">Продолжить</button>`;$('back').onclick=shop;$('resume').onclick=start;decorate(title)}function buy(cost,fn){if(!infiniteCredits&&money<cost){msg('Недостаточно кредитов');let tip=document.createElement('div');tip.style.cssText='position:fixed;bottom:3%;left:50%;transform:translateX(-50%);background:#833520;padding:14px;border-radius:12px;z-index:99';tip.textContent='Не хватает '+fmt(cost-money);document.body.append(tip);setTimeout(()=>tip.remove(),1800);return}if(!infiniteCredits)money-=cost;fn();save()}function rows(arr,callback){arr.forEach((a,i)=>$('item'+i).onclick=()=>callback(a,i))}function weaponShop(){menuPage('ОРУЖИЕ',weapons.map((a,i)=>`<button id="item${i}">${a[0]} · ${unlocked.includes(i)?'Выбрать':fmt(a[1])}</button>`).join(''));rows(weapons,(a,i)=>{if(unlocked.includes(i)){weaponIndex=i;tool=2;save()}else buy(a[1],()=>{unlocked.push(i);weaponIndex=i;tool=2});weaponShop()})}function suitShop(){let a=Object.keys(limits);menuPage('СКАФАНДР',a.map((k,i)=>`<button id="item${i}">${k} ${suit[k]}/${limits[k]} · ${fmt(500*10**suit[k])}</button>`).join(''));rows(a,k=>{if(suit[k]<limits[k])buy(500*10**suit[k],()=>{suit[k]++;cap=45+80*suit['Bigger Tank'];if(owned)cap+=vehicles[vehicleIndex][3]});suitShop()})}function vehicleShop(){menuPage('ТРАНСПОРТ',vehicles.map((a,i)=>`<button id="item${i}">${a[0]} · ${fmt(a[1])}</button>`).join(''));rows(vehicles,(a,i)=>{buy(a[1],()=>{owned=true;vehicleIndex=i;vehicleSpeed=a[2];cap=45+80*suit['Bigger Tank']+a[3];car.visible=!orbit;placeCar();water=Math.min(cap,water)});vehicleShop()})}function stationShop(){menuPage('АВАНПОСТЫ',Array.from({length:5},(_,i)=>`<button id="item${i}">Станция ${i+1} · ${i<stationCount?'Открыта':fmt(i===0?0:672e6*5**(i-1))}</button>`).join(''));rows(Array(5).fill(0),(_,i)=>{if(i===stationCount)buy(i===0?0:672e6*5**(i-1),()=>stationCount++);if(i<stationCount){if(orbit){target.copy(northAt(Math.cos(i*1.25)*55,Math.sin(i*1.25)*55));travel(true);return}velocity=0;pos.set(Math.cos(i*1.25)*55,1.7,Math.sin(i*1.25)*55);resetSurface(pos.x,pos.z);pos.y=1.7;water=cap;heat=0;health=100;start()}else stationShop()})}function spit(dt){spitTime-=dt;if(spitTime>0)return;spitTime=.65;camera.getWorldDirection(aim);ray.set(camera.position,aim);let h=surfaceHit();if(h&&!orbit&&h.distance<12){let x=orbit?(h.uv.x-.5)*S:h.point.x,z=orbit?(.5-h.uv.y)*S:h.point.z;coolHit(h.point,3.25,490);particle(h.point,new T.Vector3(0,2,0),true);if(!achievements.includes('Spat on the Sun'))achievements.push('Spat on the Sun')}}function advancedSpray(dt){if(!driving&&weaponIndex===0){spit(dt);return}let w=weapons[weaponIndex];level=Math.max(1,w[2]/2)*(1+suit.Pressure*.2);if(!driving&&water<=0)return;let before=water;spray(dt);if(!driving)water=Math.max(0,before-dt*w[3]);if(weaponIndex>=7&&!orbit){camera.getWorldDirection(aim);ray.set(camera.position,aim);let h=surfaceHit();if(h&&h.distance<60)coolHit(h.point,Math.min(40,w[2]/2),dt*200)}}function automationTick(dt){saveTime+=dt;if(saveTime>8){saveTime=0;save()}}let resetting=false;function save(){if(session||resetting||finalWave||$('homeSun')&&!playing&&$('menu').style.display!=='none')return;try{localStorage.setItem('solarArcTest19',JSON.stringify({paths,levels,units,stats16,routeBend,valves,connected,priority,split,completed,stage,mined,stock,ice,finalPurchased,finalWon,money,suit,weaponIndex,unlocked,remote,vehicleIndex,stationCount,builds,automationOff,giant,starChoice,achievements,mask:btoa(Array.from({length:N*N},(_,i)=>String.fromCharCode(data[i*4])).join(''))}))}catch(e){msg('Ошибка записи сохранения')}}function newShift(){if(session)return location.reload();
  if(resetting||!confirm('Начать новую смену? Деньги, покупки, завод, задания и охлаждение Солнца будут сброшены.'))return
  resetting=true
  try{
@@ -523,7 +523,7 @@ function menuPage(title,html){$('menu').style.display='grid';playing=false;docum
  removeEventListener('pagehide',save)
  location.reload()
 }
-function initialize(){if(!session)try{let raw=localStorage.getItem('solarPolish18_14'),legacy=!raw;let a=JSON.parse(raw||localStorage.getItem('solarPolish18_12'));if(a){routeBend=a.routeBend||0;levels=a.levels??levels;units=a.units??{};stats16=a.stats16??stats16;paths=a.paths??Array.from({length:a.builds[0]||0},()=>blankRoute().map((_,x)=>2+Math.round(Math.sin(x*Math.PI/8)*Math.sign(routeBend))));valves=a.valves??valves;connected=a.connected??!!a.builds[4];split=a.split??0;priority=a.priority??-1;completed=a.completed??[];stage=a.stage||0;mined=a.mined||0;stock=a.stock||0;ice=a.ice??100;finalPurchased=!!a.finalPurchased;finalWon=!!a.finalWon;({money,suit,weaponIndex,unlocked,remote,vehicleIndex,stationCount,builds,automationOff,giant,starChoice,achievements}=a);let m=atob(a.mask);for(let i=0;i<N*N;i++){let k=i;if(legacy){let n=normalAt((i%N+.5)/N,((i>>9)+.5)/N);k=Math.min(255,Math.floor(256*(1-Math.acos(n.y)/Math.PI)))*256+Math.floor(256*((Math.atan2(n.z,-n.x)/tau+1)%1))}data[i*4]=m.charCodeAt(k)||0;progressCell(i%N,i>>9,data[i*4],false)}for(let i=0;i<64;i++)if(sectors[i]>=totals[i]-1e-6&&!completed.includes(i))completed.push(i);tex.needsUpdate=true;owned=vehicleIndex>=0;if(owned)vehicleSpeed=vehicles[vehicleIndex][2];cap=45+80*suit['Bigger Tank']+(owned?vehicles[vehicleIndex][3]:0);water=cap}}catch(e){}orbit=true;ground.visible=horizon.visible=base.visible=false;rocks.forEach(o=>o.visible=false);station.visible=true;scene.fog=null;scene.background.set(0x03030c);camera.position.copy(pos).add(stationOffset);camera.rotation.set(-.35,0,0,'YXZ');pitch=-.35;syncWorld();gun.visible=weaponIndex>0;document.addEventListener('keydown',e=>{if(!playing||e.repeat)return;if(e.code==='KeyM')mapView();if(e.code==='KeyB')buildShop();if(e.code==='KeyC'&&remote){msg('Капсула прибудет через 10 секунд');setTimeout(()=>{if(!orbit&&playing&&!cinematic){landing.copy(up);travel()}},10000)}if(e.code==='Digit7'){msg('Sun Dance!');if(!achievements.includes('Sun Dance'))achievements.push('Sun Dance')}if(e.code==='KeyF'&&nearPod()&&!driving)travel()});}
+function initialize(){if(!session)try{let raw=localStorage.getItem('solarArcTest19');let a=JSON.parse(raw);if(a){routeBend=a.routeBend||0;levels=a.levels??levels;units=a.units??{};stats16=a.stats16??stats16;paths=a.paths??Array.from({length:a.builds[0]||0},()=>blankRoute().map((_,x)=>2+Math.round(Math.sin(x*Math.PI/8)*Math.sign(routeBend))));valves=a.valves??valves;connected=a.connected??!!a.builds[4];split=a.split??0;priority=a.priority??-1;completed=a.completed??[];stage=a.stage||0;mined=a.mined||0;stock=a.stock||0;ice=a.ice??100;finalPurchased=!!a.finalPurchased;finalWon=!!a.finalWon;({money,suit,weaponIndex,unlocked,remote,vehicleIndex,stationCount,builds,automationOff,giant,starChoice,achievements}=a);let m=atob(a.mask);for(let i=0;i<N*N;i++){let k=i;data[i*4]=m.charCodeAt(k)||0;progressCell(i%N,i>>9,data[i*4],false)}for(let i=0;i<64;i++)if(sectors[i]>=totals[i]-1e-6&&!completed.includes(i))completed.push(i);tex.needsUpdate=true;owned=vehicleIndex>=0;if(owned)vehicleSpeed=vehicles[vehicleIndex][2];cap=45+80*suit['Bigger Tank']+(owned?vehicles[vehicleIndex][3]:0);water=cap}}catch(e){}orbit=true;ground.visible=horizon.visible=base.visible=false;rocks.forEach(o=>o.visible=false);station.visible=true;scene.fog=null;scene.background.set(0x03030c);camera.position.copy(pos).add(stationOffset);camera.rotation.set(-.35,0,0,'YXZ');pitch=-.35;syncWorld();gun.visible=weaponIndex>0;document.addEventListener('keydown',e=>{if(!playing||e.repeat)return;if(e.code==='KeyM')mapView();if(e.code==='KeyB')buildShop();if(e.code==='KeyC'&&remote){msg('Капсула прибудет через 10 секунд');setTimeout(()=>{if(!orbit&&playing&&!cinematic){landing.copy(up);travel()}},10000)}if(e.code==='Digit7'){msg('Sun Dance!');if(!achievements.includes('Sun Dance'))achievements.push('Sun Dance')}if(e.code==='KeyF'&&nearPod()&&!driving)travel()});}
 
 
 const metalCanvas=document.createElement('canvas');metalCanvas.width=metalCanvas.height=256;const mc=metalCanvas.getContext('2d');mc.fillStyle='#b8b8b8';mc.fillRect(0,0,256,256);for(let i=0;i<18000;i++){let g=100+Math.random()*130;mc.fillStyle=`rgba(${g},${g},${g},.23)`;mc.fillRect(Math.random()*256,Math.random()*256,2+Math.random()*14,1)}const brushed=new T.CanvasTexture(metalCanvas);brushed.wrapS=brushed.wrapT=T.RepeatWrapping;brushed.repeat.set(2,2);brushed.colorSpace=T.SRGBColorSpace;
@@ -542,7 +542,7 @@ for(let x of [-7,7]){box(station,steel,x,1.1,5, .15,2.2,.15);box(station,cyan,x,
 const halo=new T.Mesh(new T.SphereGeometry(69,64,48),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.BackSide,uniforms:{fade:{value:1}},vertexShader:`varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`,fragmentShader:`varying vec3 n;varying vec3 v;uniform float fade;void main(){float a=pow(1.-abs(dot(normalize(n),normalize(v))),3.);gl_FragColor=vec4(1.,.26,.025,a*.65*fade);}`}));star.add(halo);halo.scale.setScalar(184/69);
 
 ground.material.fragmentShader=`
-varying vec3 sphereP;varying vec2 v;uniform float time;uniform sampler2D mask;
+varying vec3 sphereP;varying vec2 v;uniform float time,dim;uniform vec3 sunCenter;uniform sampler2D mask;
 
 float hash15(vec3 p){
  p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);
@@ -556,7 +556,7 @@ float nv(vec3 p){
 
 void main(){
  vec3 p=normalize(sphereP)*180.;
- vec3 view=cameraPosition-vec3(0.,-180.,0.)-sphereP;
+ vec3 view=cameraPosition-sunCenter-sphereP;
  float dist=length(view),facing=clamp(dot(normalize(view),normalize(p)),0.,1.);
  float t=time*.12;
  float big=nv(p*.095+vec3(t,0.,0.));
@@ -595,8 +595,8 @@ void main(){
  vec3 surf=normalize(cross(dFdx(sphereP),dFdy(sphereP)));
  float tilt=clamp(dot(surf-radial,normalize(vec3(.6,.4,-.7)))*3.,-.3,.3);
  float limb=pow(1.-facing,6.);
- rock*=.96+tilt;
- rock+=vec3(.08,.15,.19)*pow(1.-facing,3.)*(1.-farView);
+ rock*=(.96+tilt)*(1.-.64*dim);hot*=1.-.27*dim;
+ rock+=vec3(.08,.15,.19)*(1.-.6*dim)*pow(1.-facing,3.)*(1.-farView);
  vec3 col=mix(hot,rock,crust)+vec3(.97,.57,.18)*rim;
  col+=vec3(.58,.34,.12)*limb*(1.-.84*crust);
  gl_FragColor=vec4(col,1.);
@@ -605,7 +605,7 @@ halo.scale.setScalar(365/69);
 halo.material.uniforms.time=ground.material.uniforms.time;
 halo.material.vertexShader=`varying vec3 world15;void main(){vec4 w=modelMatrix*vec4(position,1.);world15=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
 halo.material.fragmentShader=`
-varying vec3 world15;uniform float fade,time;
+varying vec3 world15;uniform float fade,time;uniform vec3 sunCenter;
 
 float hash15(vec3 p){
  p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);
@@ -618,7 +618,7 @@ float nv(vec3 p){
 }
 
 void main(){
- vec3 eye=cameraPosition-vec3(0.,-180.,0.),d=normalize(world15-cameraPosition);
+ vec3 eye=cameraPosition-sunCenter,d=normalize(world15-cameraPosition);
  float len=length(eye);vec3 up15=eye/len;
  float alt=dot(d,up15)+sqrt(max(0.,1.-32400./(len*len)));
  float far15=smoothstep(188.,245.,len);
@@ -648,8 +648,14 @@ const collector=new T.Group();factory.add(collector);collector.position.set(-14,
 let stage=0,mined=0,streak=0,hold=0,burst=0,stock=0,ice=100,cycle=0,shotClock=0;const installed=[];const rear=new T.Group();car.add(rear);for(let x of [-.9,0,.9]){let n=cyl(rear,steel,x,1.05,2.15,.12,.65);n.rotation.x=Math.PI/3;}
 function rearSpray(dt){if(water<=0||orbit)return;water=Math.max(0,water-dt*(vehicleIndex===2?18:8));let width=[2.5,1.2,4.5,5,3][vehicleIndex]||2;for(let k=-1;k<=1;k++){let n=up.clone().addScaledVector(heading,-3/R).addScaledVector(heading.clone().cross(up),k*width/R).normalize();coolNormal(n,width,dt*240);let target=pointAt(n,.2);if(Math.random()<.5)particle(target,n.clone().multiplyScalar(2),true);let origin=car.localToWorld(new T.Vector3(k*.8,1.1,2.2));particle(origin,target.clone().sub(origin).multiplyScalar(5));}}
 function factoryTick(dt){cycle+=dt;let belt=qty(0)>0,crush=qty(1)>0;conveyor.visible=false;collector.visible=crush;crusher.visible=crush;mountain.scale.y=.35+.65*ice/100;supply16(dt);let types=[];for(let k=2;k<8;k++)for(let j=0;j<(builds[k]||0)&&types.length<54;j++)types.push(k);let count=types.length;
-if(installed.map(o=>o.type).join(',')!==types.join(',')){for(let o of installed){factory.remove(o.g);o.g.traverse(m=>{if(m.isMesh)m.geometry.dispose()});}installed.length=0;types.forEach((type,i)=>{let g=new T.Group();factory.add(g);g.position.set(-32+(i%12)*5,0,-20-Math.floor(i/12)*7);let head=new T.Group();g.add(head);let arm=null,rotors=[];if(type===2||type===3){box(g,steel,0,.3,0,3,.6,3);for(let x of [-1,1]){box(g,gold,x,1.3,0,.3,2.4,.4);box(g,steel,x,.9,.7,.25,2,.25).rotation.x=.6;}head.position.y=2.4;arm=new T.Group();head.add(arm);box(arm,gold,0,0,-.8,.35,.4,3.8);box(arm,steel,0,0,1.1,1.1,.8,.8);mesh(new T.SphereGeometry(.48,12,8),iceMat,arm,0,.25,-2.5);}else if(type===5){head.position.y=6;box(head,blue,0,0,0,1.5,.65,1.6);for(let x of [-1,1])for(let z of [-1,1]){box(head,steel,x*.6,0,z*.6,1.4,.15,.22).rotation.y=x*z*.7;let rotor=new T.Group();head.add(rotor);rotor.position.set(x*1.25,.25,z*1.25);box(rotor,steel,0,0,0,1.45,.07,.17);box(rotor,steel,0,0,0,.17,.07,1.45);rotors.push(rotor);}cyl(head,iceMat,0,-.4,0,.38,.55);}else if(type>=6){box(g,steel,0,.5,0,3,1,4);head.position.y=2;box(head,blue,0,0,0,2,1.3,3);cyl(head,iceMat,0,.8,.3,.65,1.5).rotation.x=Math.PI/2;cyl(head,steel,0,0,-1.7,.35,1.8).rotation.x=Math.PI/2;}else{cyl(g,steel,0,.3,0,1.5,.6);cyl(g,steel,0,1.4,0,.48,2.3);head.position.y=2.7;box(head,blue,0,0,0,1.7,1.1,1.6);for(let x of [-.38,.38]){cyl(head,steel,x,0,-1.3,.32,2.4).rotation.x=Math.PI/2;cyl(head,iceMat,x,0,-2.45,.39,.2).rotation.x=Math.PI/2;}}upgradeHead(g,head,type);if(type===4){let {x,z}=g.position;let tube=hose(g,flux,.072,[0,.28,0],[0,.28,2],[10-x,.28,-18-z],[10-x,.28,-20-z]);tube.visible=connected;g.userData.line=tube}installed.push({g,head,type,arm,rotors,index:types.slice(0,i).filter(v=>v===type).length});});}
-for(let o of installed){if(o.g.userData.line)o.g.userData.line.visible=unit16(o.type,o.index).pipe;if(!ready16(o.type,o.index))continue;if(o.type===5){o.head.position.y=6+Math.sin(cycle*2+o.g.position.x)*.5;for(let r of o.rotors)r.rotation.y+=dt*35;}if(o.arm)o.arm.rotation.x*=Math.exp(-dt*5);}
+if(installed.map(o=>o.type).join(',')!==types.join(',')){const saved=new Map(installed.map(o=>[machineKey(o.type,o.index),o]))
+ const busy=new Set(installed.map(o=>o.bay))
+ installed.length=0;types.forEach((type,i)=>{
+ const previous=saved.get(machineKey(type,types.slice(0,i).filter(v=>v===type).length))
+ if(previous){installed.push(previous);return}
+ let bay=0;while(busy.has(bay))bay++;busy.add(bay)
+ let g=new T.Group();factory.add(g);g.position.set(-32+(bay%12)*5,0,-20-Math.floor(bay/12)*7);let head=new T.Group();g.add(head);let arm=null,rotors=[];if(type===2||type===3){box(g,steel,0,.3,0,3,.6,3);for(let x of [-1,1]){box(g,gold,x,1.3,0,.3,2.4,.4);box(g,steel,x,.9,.7,.25,2,.25).rotation.x=.6;}head.position.y=2.4;arm=new T.Group();head.add(arm);box(arm,gold,0,0,-.8,.35,.4,3.8);box(arm,steel,0,0,1.1,1.1,.8,.8);mesh(new T.SphereGeometry(.48,12,8),iceMat,arm,0,.25,-2.5);}else if(type===5){head.position.y=6;box(head,blue,0,0,0,1.5,.65,1.6);for(let x of [-1,1])for(let z of [-1,1]){box(head,steel,x*.6,0,z*.6,1.4,.15,.22).rotation.y=x*z*.7;let rotor=new T.Group();head.add(rotor);rotor.position.set(x*1.25,.25,z*1.25);box(rotor,steel,0,0,0,1.45,.07,.17);box(rotor,steel,0,0,0,.17,.07,1.45);rotors.push(rotor);}cyl(head,iceMat,0,-.4,0,.38,.55);}else if(type>=6){box(g,steel,0,.5,0,3,1,4);head.position.y=2;box(head,blue,0,0,0,2,1.3,3);cyl(head,iceMat,0,.8,.3,.65,1.5).rotation.x=Math.PI/2;cyl(head,steel,0,0,-1.7,.35,1.8).rotation.x=Math.PI/2;}else{cyl(g,steel,0,.3,0,1.5,.6);cyl(g,steel,0,1.4,0,.48,2.3);head.position.y=2.7;box(head,blue,0,0,0,1.7,1.1,1.6);for(let x of [-.38,.38]){cyl(head,steel,x,0,-1.3,.32,2.4).rotation.x=Math.PI/2;cyl(head,iceMat,x,0,-2.45,.39,.2).rotation.x=Math.PI/2;}}upgradeHead(g,head,type);if(type===4){let {x,z}=g.position;let tube=hose(g,flux,.072,[0,.28,0],[0,.28,2],[10-x,.28,-18-z],[10-x,.28,-20-z]);tube.visible=connected;g.userData.line=tube}installed.push({g,head,type,arm,rotors,bay,index:types.slice(0,i).filter(v=>v===type).length});});}
+for(let o of installed){if(o.g.userData.line)o.g.userData.line.visible=unit16(o.type,o.index).pipe;if(!ready16(o.type,o.index))continue;if(o.arm)o.arm.rotation.x*=Math.exp(-dt*5);}
 run14(dt);if(orbit&&Math.hypot(pos.x-10,pos.z+18)<4&&stock>0){let n=Math.min(stock,cap-water,dt*30);water+=n;stock-=n;}let firing=down&&!driving&&tool===2&&weaponIndex>0&&water>0;gun.position.z=T.MathUtils.lerp(gun.position.z,firing?-.58+Math.sin(cycle*38)*.025:-.65,dt*12);gun.rotation.x=T.MathUtils.lerp(gun.rotation.x,firing?.07+Math.sin(cycle*38)*.025:0,dt*12);gun.rotation.z=Math.sin(cycle*5)*.012;pick.rotation.x=down&&tool===1?Math.sin(cycle*12)*.7:0;}
 
 let soundAt=0;document.addEventListener('mousedown',()=>{if(playing)sound()});
@@ -704,6 +710,11 @@ function guide(){
  let angle=orbit?Math.atan2(dock().x-pos.x,pos.z-7)+yaw:Math.atan2(v.dot(heading.clone().cross(up)),v.dot(heading))
  $('base').textContent=(nearPod()?'◆ ': '↑↗→↘↓↙←↖'[((Math.round(angle*4/Math.PI)%8)+8)%8]+' ')+(session?podName[slot]+' · ':'Капсула ')+Math.round(baseDistance())+' м'
  let label='<b>'+(job?'ЗАДАНИЕ '+(stage+1)+' / '+jobs.length:'ФИНАЛ')+'</b><br>'+(job?job[0]+'<br>+'+fmt(job[2]):'Погаси звезду')+'<br>Секторы '+completed.length+'/64 · Завод · '+installed.length+' уст. · '+Math.floor(stock)+' л'+(streak>1?'<br>Серия ×'+streak:'')
+ if(!session){
+  const airborne=installed.filter(o=>o.type===5&&o.trip)
+  label+='<br>Подъём Солнца · '+sunLift.toFixed(1)+' м'
+  if(qty(5))label+='<br>Дроны в полёте · '+airborne.length+'/'+qty(5)+' · тушат '+airborne.filter(o=>o.beam?.visible).length
+ }
  if(session&&orbit&&!nearPod()&&camera.position.distanceTo(peerPod.position)<4){$('hint').textContent='Капсула напарника · ваша '+podName[slot];return}
  if(session)label='СМЕНА '+session.code+'<br>Охлаждение '+(cooled*100/N/N).toFixed(4)+'%<br>G · Общий маячок'
  if($('mission').innerHTML!==label)$('mission').innerHTML=label
@@ -855,7 +866,14 @@ function upgradeHead(g,head,type){
  for(let z of [-1.44,-2.19,-2.53])band(head,z===-2.19?flux:ink,type===4?side*.38:0,0,z,.371,.046)
  if(type!==4)break
  }}
- if(type===5)for(let x of [-1.25,1.25])for(let z of [-1.25,1.25])band(head,paint,x,.24,z,.811,.054,true)
+ if(type===5){
+  for(let x of [-1.25,1.25])for(let z of [-1.25,1.25]){
+   band(head,paint,x,.24,z,.811,.054,true);cyl(head,cyan,x,.34,z,.135,.18)
+  }
+  rounded(head,enamel,0,.23,0,1.62,.45,1.72,.13)
+  box(head,paint,0,.475,0,.58,.06,1.42)
+  for(let sign of [-1,1])box(head,cyan,0,.02,sign*.84,1.04,.12,.08)
+ }
  if(type<4)for(let x of [-1,1])cyl(head,paint,x,0,0,.4,.52).rotation.z=Math.PI/2
 }
 function modelTick(dt){
@@ -903,7 +921,7 @@ const blankRoute=()=>[2,2,2,2,2,2,2,2,2]
 let paths=[],levels=Array(8).fill(0),units={},stats16={litres:0,hits:0,profit:0},page16=0,lane=0,edit16=4
 const tabs16=['Оборудование','Конвейеры','Установки','Отчёт']
 function unit16(i,j){return units[i+'-'+j]??={on:true,pipe:connected,sector:-1}}
-function ready16(i,j){let u=unit16(i,j);return active(i)&&u.on&&(i!==4||u.pipe)}
+function ready16(i,j){let u=unit16(i,j);return !outages.has(machineKey(i,j))&&active(i)&&u.on&&(i!==4||u.pipe)}
 function count16(i){let n=0;for(let j=0;j<qty(i);j++)if(ready16(i,j))n++;return n}
 function speed16(i){return 1+levels[i]*.25}
 function reach16(i){return radius[i]*(1+levels[i]*.16)+Math.min(8,suit.Pressure)*.35}
@@ -966,10 +984,10 @@ function info16(i){
  if(!qty(i))return 'Не куплено'
  if(!active(i))return 'Остановлено'
  if(i<2)return !flow()?(i?'Нужна лента':'Нужен ледокол'):stock>=9999.99?'Колодец полон':'Работает'
- if(!count16(i))return i===4?'Проверьте трубы и питание':'Нет активных машин'
- return stock<costs[i]?'Ожидает воду':count16(i)+' из '+qty(i)+' в работе'
+ if(Array.from({length:qty(i)},(_,j)=>outages.has(machineKey(i,j))).some(Boolean))return 'Вспышка · работают '+count16(i)+' из '+qty(i);if(!count16(i))return i===4?'Проверьте трубы и питание':'Нет активных машин'
+ if(i===5&&installed.some(o=>o.type===5&&o.trip))return 'В полёте: '+installed.filter(o=>o.type===5&&o.trip).length;return stock<costs[i]?'Ожидает воду':count16(i)+' из '+qty(i)+' в работе'
 }
-const desc16=['Доставляет лёд по вашей трассе.','Добывает лёд для всех линий.','Метает водяные шары по дуге.','Бьёт по большой площади.','Требует трубы от колодца.','Ищет горячие точки в секторе.','Тушит полосу за три попадания.','Сбрасывает лёд без расхода воды.']
+const desc16=['Доставляет лёд по вашей трассе.','Добывает лёд для всех линий.','Метает водяные шары по дуге.','Бьёт по большой площади.','Требует трубы от колодца.','Вылетает с базы, расходует 7 л на вылет и тушит с высоты 6,6 м.','Тушит полосу за три попадания.','Сбрасывает лёд без расхода воды.']
 function card16(i){
  let price=machines[i][1],upgrade=Math.round(price*.75*3**levels[i])
  return `<article><header><b>${names[i]}</b><span>${qty(i)} / ${limitsPlant[i]}</span></header>
@@ -998,7 +1016,7 @@ function unitsPage(){
  let u=unit16(i,j),id=i*100+j
  list.push(`<div class="row16"><b>${names[i]} № ${j+1}</b><button data-act="unit" data-i="${id}">${u.on?'Ⅱ Пауза':'▶ Пуск'}</button>
  ${i===4?`<button data-act="tube" data-i="${id}">${u.pipe?'Отключить трубу':'Подключить трубу'}</button>`:'<span></span>'}
- <select data-id="${id}"><option value="-1">Общая цель</option>${Array.from({length:64},(_,k)=>`<option value="${k}" ${u.sector===k?'selected':''}>${code(k)} · ${Math.round(sectors[k]/totals[k]*100)}%</option>`).join('')}</select><small>${!active(i)||!u.on?'Пауза':i===4&&!u.pipe?'Нет трубы':stock<costs[i]?'Нет воды':'Готово'}</small></div>`)
+ <select data-id="${id}"><option value="-1">Общая цель</option>${Array.from({length:64},(_,k)=>`<option value="${k}" ${u.sector===k?'selected':''}>${code(k)} · ${Math.round(sectors[k]/totals[k]*100)}%</option>`).join('')}</select><small>${outages.has(machineKey(i,j))?'Вспышка':!active(i)||!u.on?'Пауза':i===4&&!u.pipe?'Нет трубы':i===5&&installed.some(o=>o.type===5&&o.index===j&&o.trip)?'В полёте':stock<costs[i]?'Нет воды':'Готово'}</small></div>`)
  }
  return '<p>Выберите каждой машине сектор. После его завершения машина сама найдёт следующий.</p><button data-act="map">Общая цель · '+(priority<0?'авто':code(priority))+'</button><button data-act="pipe">Подключить все турели</button>'+ (list.join('')||'<p>Установки появятся после покупки.</p>')
 }
@@ -1084,10 +1102,12 @@ function choose14(o){
  return best
 }
 function run14(dt){
+ stormTick(dt);ventTick(dt);hazeTick(dt)
  pipe14.visible=Array.from({length:qty(4)},(_,j)=>unit16(4,j).pipe).some(Boolean)
  pool14.scale.x=pool14.scale.z=.12+.88*Math.min(1,stock/10000)
  for(let o of installed){
  let t=o.type
+ if(t===5){droneTick(o,dt);continue}
  if(!ready16(t,o.index))continue
  o.timer=(o.timer??Math.random()*.55)-dt
  if(o.timer>0||stock<costs[t])continue
@@ -1096,13 +1116,12 @@ function run14(dt){
  o.head.lookAt(target);o.head.rotateY(Math.PI);if(o.arm)o.arm.rotation.x=-1
  let body=mesh(new T.IcosahedronGeometry(t===7?5:t===4?.36:1.26,1),t===7?iceMat:flux,scene,...start.toArray())
  body.castShadow=false
- if(t===5||t===6){
+ if(t===6){
  body.scale.setScalar(t===6?1.6:.85)
  rounded(body,enamel,0,.4,0,2.7,.96,2.8,.33)
  for(let sign of [-1,1]){
  rod(body,ink,.18,[0,.47,0],[sign*2.15,.42,0])
- if(t===5)band(body,paint,sign*2.1,.42,0,.91,.12,true)
- else rod(body,paint,.47,[sign*1.76,.42,-1.7],[sign*1.76,.42,1.7])
+ rod(body,paint,.47,[sign*1.76,.42,-1.7],[sign*1.76,.42,1.7])
  }}
  if(t===7)for(let k=1;k<=4;k++)mesh(new T.IcosahedronGeometry(1.7/k,0),iceMat,body,0,-k*.8,1.1*k)
  flying.push({n,start,body,t,time:0,duration:[0,0,1.6,2,.48,1.2,2,3][t]})
@@ -1132,6 +1151,281 @@ function surfaceHit(){
  return {point:hit,distance:ray.ray.origin.distanceTo(hit),uv:new T.Vector2(...uvOf(n))}
 }
 
+// Solo world coordinates. The station stays fixed. All surface attachments follow the same centre.
+const coldFraction=()=>T.MathUtils.clamp(cooled/(N*N),0,1)
+const riseFor=f=>112*(Math.sqrt(.01+.99*f)-.1)/.9
+const relativeStar=new T.Group()
+scene.add(relativeStar)
+let sunLift=0,liftSpeed=0
+ground.material.uniforms.sunCenter=halo.material.uniforms.sunCenter={value:center}
+ground.material.uniforms.dim={value:0}
+function moveStar(dt,initial=false){
+ if(session)return
+ const fraction=coldFraction(),goal=riseFor(fraction)
+ const before=sunLift
+ if(initial)sunLift=goal
+ else{
+  // Bounded, critically damped response even for a big change in the mask.
+  liftSpeed+=dt*(Math.min(14,(goal-sunLift)*3.24)-3.6*liftSpeed)
+  sunLift=Math.min(goal,sunLift+dt*liftSpeed)
+ }
+ ground.material.uniforms.dim.value=fraction
+ const dy=sunLift-before
+ if(!dy)return
+ center.y=-R+sunLift
+ ground.position.copy(center);orbitStar.position.copy(center)
+ relativeStar.position.copy(center)
+ if(!orbit||finalWave)camera.position.y+=dy
+ car.position.y+=dy
+ for(const o of [...rocks,...reserveIce]){o.position.y+=dy;if(o.home)o.home.y+=dy}
+ for(const p of particles)if(p.steam)p.o.position.y+=dy
+ for(const o of installed)if(o.type===5&&o.trip&&!ready16(5,o.index)&&o.head.getWorldPosition(new V()).distanceTo(center)<R+20)o.head.position.y+=dy
+ for(const o of [flag,dot,pillar])o.position.y+=dy
+}
+function vapor(n,size=1){
+ if(particles.length>=180)return
+ particle(pointAt(n,.18),n.clone().multiplyScalar(2.5*size),true)
+ const puff=particles.at(-1)
+ puff.o.scale.multiplyScalar(size*1.6);puff.o.material.color.setHex(0xc9f0ff);puff.plume=true;puff.life=1.08
+}
+function hazeTick(dt){
+ if(orbit&&cooled>0&&Math.random()<dt*12){
+  for(let i=0;i<5;i++){
+   const n=new V().randomDirection()
+   if(coldAt(n)>.35){vapor(n,4);break}
+  }
+ }
+}
+function disposeEvent(g){
+ g.removeFromParent()
+ g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})
+}
+function ribbon(group,points,r,color,opacity=1){
+ const tube=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points),points.length*3,r,7,false),
+ new T.MeshBasicMaterial({color,transparent:opacity<1,opacity,depthWrite:opacity===1,toneMapped:false,blending:opacity<1?T.AdditiveBlending:T.NormalBlending}),group,0,0,0)
+ tube.castShadow=false;return tube
+}
+let fissure=null
+function revealVent(){
+ if(session)return
+ if(fissure){disposeEvent(fissure.group);fissure=null}
+ const side=heading.clone().cross(up)
+ for(let i=0;i<22;i++){
+  const n=up.clone().addScaledVector(heading,(5.2+i*.61)/R).addScaledVector(side,(i%2?1:-1)*i*.51/R).normalize()
+  if(coldAt(n)>.18)continue
+  const group=new T.Group();relativeStar.add(group)
+  const axis=side.clone().projectOnPlane(n).normalize(),perp=n.clone().cross(axis)
+  const path=[]
+  for(let j=-6;j<=6;j++){
+   let normal=n.clone().addScaledVector(axis,j*.39/R).addScaledVector(perp,Math.sin(j*2.35)*.38/R).normalize()
+   path.push(normal.multiplyScalar(R+.072+crustAt(normal)))
+  }
+  // Each strip follows the actual crust instead of drawing a raised tube.
+  function vein(points,w,level,color,alpha=1){
+   const verts=[],indices=[]
+   points.forEach((v,i)=>{
+    const dir=points[Math.min(i+1,points.length-1)].clone().sub(points[Math.max(0,i-1)])
+    const cross=dir.cross(n).normalize(),u=i/(points.length-1)
+    const r=w*(.12+Math.sin(Math.PI*u)**.52)*(.86+.21*Math.cos(i*3.4))
+    for(const sign of [-1,1]){
+     const at=v.clone().addScaledVector(cross,r*sign).normalize()
+     verts.push(...at.multiplyScalar(R+crustAt(at)+level).toArray())
+    }
+    const k=2*i
+    if(i)indices.push(k-2,k-1,k,k-1,k+1,k)
+   })
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setIndex(indices)
+   const obj=mesh(geo,new T.MeshBasicMaterial({color,toneMapped:false,side:T.DoubleSide,transparent:alpha<1,opacity:alpha,depthWrite:alpha===1}),group,0,0,0)
+   obj.castShadow=false;return obj
+  }
+  for(const [j,sign] of [[2,-1],[5,1],[8,-1],[10,1]]){
+   const branch=Array.from({length:6},(_,k)=>path[j].clone().addScaledVector(perp,sign*k*.34).addScaledVector(axis,k*.17+Math.sin(k*2)*.24))
+   vein(branch,.115,.019,0x310f16);vein(branch,.038,.029,0xff5322)
+  }
+  vein(path,.39,.021,0x391020);vein(path,.22,.031,0x9b2516)
+  vein(path,.133,.043,0xff5008)
+  const glow=vein(path,.074,.054,0xfffcab,.92)
+  fissure={group,n,glow,progress:0,start:crustAt(n),path}
+  break
+ }
+}
+function ventHit(p,dt){
+ if(session||!fissure||orbit)return
+ const f=fissure
+ if(!f.path.some(q=>q.clone().add(center).distanceToSquared(p)<3.24))return
+ f.progress+=dt
+ if(f.progress<.85)return
+ const award=1800
+ coolNormal(f.n,4.4,650);money+=award
+ for(let j=0;j<14;j++)vapor(f.n,1+Math.random())
+ showCoolingReward(f.n,award)
+ disposeEvent(f.group);fissure=null
+ msg('Трещина закрыта · +1 800 CR')
+}
+function ventTick(dt){
+ if(!fissure||orbit)return
+ const f=fissure
+ f.group.position.copy(f.n).multiplyScalar(crustAt(f.n)-f.start)
+ f.glow.material.opacity=.8+.19*Math.sin(cycle*6)
+ if(Math.random()<dt*14)vapor(f.path[2+Math.floor(Math.random()*9)].clone().normalize(),1.42)
+}
+const outages=new Map()
+const machineKey=(t,i)=>t*100+i
+let flare=null,flareWait=75+Math.random()*65,restored=0
+const eventBox=document.createElement('div')
+eventBox.style.cssText='display:none;position:absolute;top:24%;left:50%;transform:translateX(-50%);background:#100e21e8;border:1px solid currentColor;padding:9px 18px;border-radius:10px;font:700 14px system-ui;text-align:center'
+$('hud').append(eventBox)
+function signal(text,color){
+ eventBox.textContent=text;eventBox.style.color=color;eventBox.style.display=text?'block':'none'
+}
+const affected=o=>o.type===4||o.type===5
+function arcStart(){
+ const candidates=installed.filter(o=>affected(o)&&ready16(o.type,o.index))
+ const focus=candidates[Math.floor(Math.random()*candidates.length)]
+ const place=focus?focus.head.getWorldPosition(new V()):orbit?stationOffset.clone():pointAt(up,10)
+ const normal=place.sub(center).normalize(),axis=tangent(normal).cross(normal).normalize()
+ const group=new T.Group();relativeStar.add(group)
+ const height=Math.max(24,focus?focus.head.getWorldPosition(new V()).distanceTo(center)-R:46)
+ const span=Math.min(46,height*.41+10)
+ for(let i=0;i<3;i++){
+  const pts=[]
+  for(let j=0;j<=32;j++){
+   const u=j/32,arch=Math.sin(Math.PI*u)
+   const n=normal.clone().addScaledVector(axis,Math.cos(u*Math.PI)*span/R).addScaledVector(tangent(normal),(i-1)*arch*.037+Math.sin(j*.72+i)*.005).normalize()
+   pts.push(n.multiplyScalar(R+.12+arch*(height*(1-i*.11)+Math.sin(14*u+i)*1.3)))
+  }
+  ribbon(group,pts,i?.26:.57,i?0xff9634:0xfff4b4)
+  ribbon(group,pts,i?1.15:2.1,0xff5514,.46)
+ }
+ flare={group,focus,age:0,fired:false,normal,height}
+ podSound('alarm')
+}
+function stormTick(dt){
+ restored=Math.max(0,restored-dt)
+ for(const [k,left] of outages){
+  if(left<=dt){outages.delete(k);restored=2.4}
+  else outages.set(k,left-dt)
+ }
+ if(!flare){
+  flareWait-=dt*Math.pow(1-coldFraction(),1.7)
+  if(flareWait<=0&&coldFraction()<.999)arcStart()
+  return
+ }
+ const f=flare;f.age+=dt
+ // Follow the threatened machine until the discharge, then freeze the arc.
+ if(f.focus&&!f.fired){
+  const bearing=f.focus.head.getWorldPosition(new V()).sub(center)
+  const altitude=Math.max(17,bearing.length()-R)
+  // Keep the summit of each loop near the flight path and its feet on the photosphere.
+  for(const layer of f.group.children){
+   const a=layer.geometry.attributes.position
+   layer.userData.rest??=a.array.slice()
+   for(let i=0;i<a.count;i++){
+    const p=new V().fromArray(layer.userData.rest,i*3),r=p.length()
+    const stretch=Math.max(0,Math.min(1,(r-R)/f.height))
+    p.setLength(r+(altitude-f.height)*stretch)
+    a.setXYZ(i,p.x,p.y,p.z)
+   }
+   a.needsUpdate=true;layer.frustumCulled=false
+  }
+  f.group.quaternion.setFromUnitVectors(f.normal,bearing.normalize())
+ }
+ for(const o of f.group.children)if(o.material.transparent)o.material.opacity=.4+.2*Math.sin(f.age*14)
+ if(!f.fired&&f.age>=4){
+  f.fired=true
+  if(f.focus){
+   const impact=f.focus.head.getWorldPosition(new V())
+   for(const o of installed)if(affected(o)&&ready16(o.type,o.index)&&o.head.getWorldPosition(new V()).distanceTo(impact)<=12){
+    outages.set(machineKey(o.type,o.index),6)
+   }
+  }
+ }
+ if(f.age>=5.6){disposeEvent(f.group);flare=null;flareWait=95+Math.random()*90}
+}
+function soloSignals(){
+ if(session)return
+ if(!playing){signal('','#fff');return}
+ if(flare&&!flare.fired)return signal('⚠ Солнечная вспышка через '+Math.ceil(4-flare.age)+' с · '+(flare.focus?(flare.focus.type===5?'Дрон ':'Турель ')+(flare.focus.index+1):'Плазменная дуга'),'#ffbd68')
+ if(outages.size)return signal('Отключено установок: '+outages.size+' · Перезапуск через '+Math.ceil(Math.max(...outages.values()))+' с','#ff886b')
+ if(restored>0)return signal('Оборудование снова работает','#81ffdc')
+ if(fissure&&!orbit&&camera.position.distanceTo(pointAt(fissure.n))<19)return signal('Горячая трещина · '+(!weaponIndex?'Нужен распылитель':('Удерживайте струю · '+Math.floor(fissure.progress/.85*100)+'%')),'#ffd479')
+ signal('','#fff')
+}
+function droneHome(o){return o.g.getWorldPosition(new V()).addScaledVector(Y,1.35)}
+function flyTo(o,world,q){
+ o.head.position.copy(o.g.worldToLocal(world.clone()))
+ o.head.quaternion.copy(q)
+}
+function droneTarget(o){
+ if(priority<0&&unit16(5,o.index).sector<0){
+  const n=orbit?stationOffset.clone().sub(center).normalize():up.clone()
+  const f=orbit?tangent(n):heading.clone(),side=f.clone().cross(n)
+  for(let j=0;j<20;j++){
+   let point=n.clone().addScaledVector(f,(orbit?13:15+j*2)/R).addScaledVector(side,(o.index%2?-1:1)*(o.index*11+j*5)/R).normalize()
+   if(coldAt(point)<.44)return point
+  }
+ }
+ return choose14(o)
+}
+function dispatch(o){
+ const n=droneTarget(o)
+ if(!n||coldAt(n)>=1)return
+ stock-=costs[5]
+ o.trip={phase:'out',n,time:0,duration:(4.8+droneHome(o).sub(center).angleTo(n)*3.2)/speed16(5),pulse:0}
+}
+function droneTick(o,dt){
+ const activeNow=ready16(5,o.index)
+ if(!o.beam){
+  const beam=mesh(new T.CylinderGeometry(.31,.094,1,14),new T.MeshBasicMaterial({color:0x68eaff,transparent:true,opacity:.78,depthWrite:false}),o.head,0,-3.3,0)
+  beam.castShadow=false;beam.visible=false;o.beam=beam
+  cyl(o.head,cyan,0,-.69,0,.24,.14)
+  cyl(o.g,ink,0,.11,0,1.92,.22);band(o.g,flux,0,.24,0,1.69,.048,true)
+  o.head.position.set(0,1.35,0)
+ }
+ o.beam.visible=false
+ if(!activeNow)return
+ for(const rotor of o.rotors)rotor.rotation.y+=dt*(o.trip?35:6)
+ if(!o.trip){
+  o.timer=(o.timer??o.index*.42)-dt
+  if(o.timer<=0&&stock>=costs[5])dispatch(o)
+  return
+ }
+ const a=o.trip,n=a.n
+ a.time+=dt
+ const height=6.6,hover=pointAt(n,height),turn=new T.Quaternion().setFromUnitVectors(Y,n)
+ if(a.phase==='spray'){
+  flyTo(o,hover,turn)
+  o.beam.position.y=-3.64;o.beam.scale.set(1+.12*Math.sin(cycle*20),6,1);o.beam.visible=true
+  a.pulse+=dt
+  while(a.pulse>=.1&&a.time<2.1){
+   a.pulse-=.1
+   const before=money
+   coolNormal(n,reach16(5),39)
+   stats16.profit+=money-before
+   vapor(n,1.5)
+  }
+  if(a.time>=2){stats16.hits++;a.phase='back';a.time=0}
+  return
+ }
+ const u=Math.min(1,a.time/a.duration),travel=a.phase==='out'?u:1-u
+ const home=droneHome(o),top=home.clone().addScaledVector(Y,18)
+ if(travel<.19){
+  flyTo(o,home.lerp(top,T.MathUtils.smoothstep(travel,0,.19)),new T.Quaternion())
+ }else{
+  const w=T.MathUtils.smoothstep(travel,.19,1)
+  const start=top.sub(center),r=start.length();start.normalize()
+  const rot=new T.Quaternion().setFromUnitVectors(start,n)
+  const dir=start.applyQuaternion(new T.Quaternion().slerp(rot,w))
+  const pos3=center.clone().addScaledVector(dir,T.MathUtils.lerp(r,hover.distanceTo(center),w)+Math.sin(Math.PI*w)*26)
+  flyTo(o,pos3,new T.Quaternion().slerp(turn,w))
+ }
+ if(u>=1){
+  if(a.phase==='out'){a.phase='spray';a.time=0}
+  else{o.trip=null;o.timer=period[5]/speed16(5)}
+ }
+}
+
 function makeTitleScene(){
  const root=$('homeSun'),panes=[$('homeMain'),$('homeCoop'),$('homePrefs')]
  function show(i){
@@ -1143,7 +1437,7 @@ function makeTitleScene(){
  root.querySelectorAll('.homeBack').forEach(b=>b.onclick=()=>show(0))
  root.onkeydown=e=>{if(e.key==='Escape')show(0)}
  try{
-  const a=JSON.parse(localStorage.getItem(SAVE_FINAL_KEY)||localStorage.getItem('solarPolish18_12'))
+  const a=JSON.parse(localStorage.getItem(SAVE_FINAL_KEY))
   $('resumeSun').hidden=!(a?.mask&&a.suit&&a.builds)
  }catch{}
  $('resumeSun').onclick=start
@@ -1211,10 +1505,10 @@ function makeTitleScene(){
 }
 let drawHome
 
-function frame(){stream.visible=false;requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04);if(drawHome?.(dt))return;ground.material.uniforms.time.value+=dt;liftCrust(dt);groundLight(dt);modelTick(dt);syncWorld();if(session)peerTick(dt);if(selecting){inspect();return}updateCoolingRewards(dt);if(cinematic){animateFlight(dt);return}if(finalWave)tickFinal(dt);if(playing&&!ended&&!finalWave){shift(dt);let f,r,m=new T.Vector3();if(orbit){f=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));r=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw))}else{heading.applyAxisAngle(up,yaw-lastYaw).projectOnPlane(up).normalize();f=heading.clone();r=f.clone().cross(up).normalize()}lastYaw=yaw;if(keys.KeyW)m.add(f);if(keys.KeyS)m.sub(f);if(keys.KeyA)m.sub(r);if(keys.KeyD)m.add(r);let speed=driving?vehicleSpeed:(keys.ShiftLeft?8:4.5)*(1+suit['Moon Boots']*.25);if(m.lengthSq()){m.normalize();if(orbit){pos.addScaledVector(m,dt*speed);pos.x=T.MathUtils.clamp(pos.x,-78,78);pos.z=T.MathUtils.clamp(pos.z,-78,78)}else walkSphere(m,dt*speed)}velocity-=dt*15;pos.y=Math.max(1.7,pos.y+velocity*dt);if(pos.y===1.7)velocity=0;if(keys.Space&&suit.Jetpack)velocity=Math.min(5,velocity+dt*35);if(orbit){camera.position.copy(pos).add(stationOffset);camera.rotation.set(pitch,yaw,0,'YXZ')}else{pos.x=up.x*R;pos.z=up.z*R;let q=bodyRotation();camera.position.copy(pointAt(up,pos.y));camera.quaternion.copy(q).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),pitch));if(driving){car.position.copy(pointAt(up));car.quaternion.copy(q);camera.position.copy(pointAt(up,3.8)).addScaledVector(heading,-5);camera.up.copy(up);camera.lookAt(pointAt(up,1).addScaledVector(heading,4));camera.up.set(0,1,0)}}gun.visible=!driving&&tool===2&&weaponIndex>0;pick.visible=!driving&&tool===1;gun.position.y=-.32+Math.sin(performance.now()*.012)*.012*(m.length()?1:0);if(driving){if(down||auto)rearSpray(dt);}else if(down&&tool===2)advancedSpray(dt);if(!session)factoryTick(dt);if(keys.KeyR&&!(down&&tool===2&&weaponIndex===0))spit(dt);if(suit["Ice Boots"]&&!orbit&&m.length())coolNormal(up,1,dt*500);automationTick(dt);if(down&&!driving&&tool===1&&performance.now()-last>350){last=performance.now();ray.setFromCamera(new T.Vector2(),camera);let hits=ray.intersectObjects(rocks.filter(o=>o.visible));if(hits.length&&hits[0].distance<(tool===1?4:35)){let o=hits[0].object;harvest(o)}}let i=Math.floor((pos.x/S+.5)*N),j=Math.floor((.5-pos.z/S)*N);let cold=coldAt(up);let safe=orbit||nearPod()||cold>.65;heat=T.MathUtils.clamp(heat+dt*(safe?-30:(driving?2:5)/(1+suit["Heat Shield"]*.8)),0,100);if(!safe&&heat>30){health=Math.max(0,health-dt*(heat>75?10:4));}else if(safe)health=Math.min(100,health+dt*15);if(health<=0){deaths++;if(!achievements.includes('Reduced to Ash'))achievements.push('Reduced to Ash');money=Math.max(0,money-250);driving=false;auto=false;landing.copy(up);travel();cinematic.rescue=true;podSound('alarm');return}if(nearPod())water=Math.min(cap,water+dt* (12+12*suit['Fast Refill']));flight=Math.max(0,flight-dt);
+function frame(){stream.visible=false;requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04);if(drawHome?.(dt))return;ground.material.uniforms.time.value+=dt;liftCrust(dt);if(playing||finalWave)moveStar(dt);groundLight(dt);modelTick(dt);syncWorld();if(session)peerTick(dt);if(selecting){inspect();return}updateCoolingRewards(dt);if(cinematic){animateFlight(dt);return}if(finalWave)tickFinal(dt);if(playing&&!ended&&!finalWave){shift(dt);let f,r,m=new T.Vector3();if(orbit){f=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));r=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw))}else{heading.applyAxisAngle(up,yaw-lastYaw).projectOnPlane(up).normalize();f=heading.clone();r=f.clone().cross(up).normalize()}lastYaw=yaw;if(keys.KeyW)m.add(f);if(keys.KeyS)m.sub(f);if(keys.KeyA)m.sub(r);if(keys.KeyD)m.add(r);let speed=driving?vehicleSpeed:(keys.ShiftLeft?8:4.5)*(1+suit['Moon Boots']*.25);if(m.lengthSq()){m.normalize();if(orbit){pos.addScaledVector(m,dt*speed);pos.x=T.MathUtils.clamp(pos.x,-78,78);pos.z=T.MathUtils.clamp(pos.z,-78,78)}else walkSphere(m,dt*speed)}velocity-=dt*15;pos.y=Math.max(1.7,pos.y+velocity*dt);if(pos.y===1.7)velocity=0;if(keys.Space&&suit.Jetpack)velocity=Math.min(5,velocity+dt*35);if(orbit){camera.position.copy(pos).add(stationOffset);camera.rotation.set(pitch,yaw,0,'YXZ')}else{pos.x=up.x*R;pos.z=up.z*R;let q=bodyRotation();camera.position.copy(pointAt(up,pos.y));camera.quaternion.copy(q).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),pitch));if(driving){car.position.copy(pointAt(up));car.quaternion.copy(q);camera.position.copy(pointAt(up,3.8)).addScaledVector(heading,-5);camera.up.copy(up);camera.lookAt(pointAt(up,1).addScaledVector(heading,4));camera.up.set(0,1,0)}}gun.visible=!driving&&tool===2&&weaponIndex>0;pick.visible=!driving&&tool===1;gun.position.y=-.32+Math.sin(performance.now()*.012)*.012*(m.length()?1:0);if(driving){if(down||auto)rearSpray(dt);}else if(down&&tool===2)advancedSpray(dt);if(!session)factoryTick(dt);if(keys.KeyR&&!(down&&tool===2&&weaponIndex===0))spit(dt);if(suit["Ice Boots"]&&!orbit&&m.length())coolNormal(up,1,dt*500);automationTick(dt);if(down&&!driving&&tool===1&&performance.now()-last>350){last=performance.now();ray.setFromCamera(new T.Vector2(),camera);let hits=ray.intersectObjects(rocks.filter(o=>o.visible));if(hits.length&&hits[0].distance<(tool===1?4:35)){let o=hits[0].object;harvest(o)}}let i=Math.floor((pos.x/S+.5)*N),j=Math.floor((.5-pos.z/S)*N);let cold=coldAt(up);let safe=orbit||nearPod()||cold>.65;heat=T.MathUtils.clamp(heat+dt*(safe?-30:(driving?2:5)/(1+suit["Heat Shield"]*.8)),0,100);if(!safe&&heat>30){health=Math.max(0,health-dt*(heat>75?10:4));}else if(safe)health=Math.min(100,health+dt*15);if(health<=0){deaths++;if(!achievements.includes('Reduced to Ash'))achievements.push('Reduced to Ash');money=Math.max(0,money-250);driving=false;auto=false;landing.copy(up);travel();cinematic.rescue=true;podSound('alarm');return}if(nearPod())water=Math.min(cap,water+dt* (12+12*suit['Fast Refill']));flight=Math.max(0,flight-dt);
 if(cooled>=N*N-1e-5){victory()}}
 for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.life-=dt;p.o.position.addScaledVector(p.v,dt);if(!p.steam)p.v.addScaledVector(p.o.position.clone().sub(center).normalize(),-dt*12);else{p.o.scale.multiplyScalar(1+dt*2.08);p.o.material.rotation+=dt*.39;p.v.multiplyScalar(Math.exp(-dt*1.13))}
- p.o.material.opacity=Math.max(0,p.life*(p.steam?.34:.95));if(p.life<=0){if(p.target)particle(p.target,p.target.clone().sub(center).normalize().multiplyScalar(3),true);scene.remove(p.o);if(!p.steam)p.o.geometry.dispose();p.o.material.dispose();particles.splice(i,1)}}$('health').textContent=Math.round(health);$('life').value=health;$('hv').textContent=Math.round(heat);$('hp').value=heat;$('percent').textContent=(Math.max(orbitalCooling,cooled/(N*N))*100).toFixed(1);$('water').textContent='💧 '+Math.floor(water)+' / '+cap+' л';$('money').textContent=creditLabel();$('base').textContent=(orbit?'⌂ ОРБИТА ':'⌂ БАЗА ')+Math.round(baseDistance())+' м';$('slots').innerHTML=['Кирка',weapons[weaponIndex][0],'Гравизахват'].map((s,i)=>`<div class="slot ${tool===i+1?'active':''}">${i+1}<br>${s}</div>`).join('');$('hint').textContent=performance.now()<noticeUntil?notice:driving?'T — распылитель · V — выйти':baseDistance()<8?'E — снабжение и улучшения':water<1?'Нет воды — вернись на базу':'ЛКМ — инструмент · Shift — бег · Space — прыжок';$('flash').style.opacity=flight>0?Math.min(1,flight):Math.max(heat/150,(100-health)/125);halo.material.uniforms.fade.value=1-cooled/(N*N);hudExtra.textContent=(orbit?'АСТЕРОИДНАЯ БАЗА':'СОЛНЕЧНАЯ ПОВЕРХНОСТЬ')+'  /  СКЛАД: '+Math.floor(stock)+' л  /  '+(heat>75?'КРИТИЧЕСКИЙ ПЕРЕГРЕВ':heat>30?'ТЕРМИЧЕСКИЙ УРОН':'СИСТЕМЫ В НОРМЕ');hudExtra.style.color=heat>30?'#ff8b55':'#a7eaff';guide();if(playing&&down&&performance.now()>soundAt){soundAt=performance.now()+350;sound()}renderer.render(scene,camera)}
-session=JSON.parse(sessionStorage.polishLaunch||'null');sessionStorage.removeItem('polishLaunch')
-initialize();setup17();applyRoute();for(let o of rocks){o.position.y+=surfaceY(o.position.x,o.position.z);o.home=o.position.clone()}car.position.y=surfaceY(car.position.x,car.position.z);resetSurface();if(finalWon)victory();if($("homeSun"))drawHome=makeTitleScene();frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+ p.o.material.opacity=Math.max(0,p.life*(p.plume?.64:p.steam?.34:.95));if(p.life<=0){if(p.target)particle(p.target,p.target.clone().sub(center).normalize().multiplyScalar(3),true);scene.remove(p.o);if(!p.steam)p.o.geometry.dispose();p.o.material.dispose();particles.splice(i,1)}}$('health').textContent=Math.round(health);$('life').value=health;$('hv').textContent=Math.round(heat);$('hp').value=heat;$('percent').textContent=(Math.max(orbitalCooling,cooled/(N*N))*100).toFixed(1);$('water').textContent='💧 '+Math.floor(water)+' / '+cap+' л';$('money').textContent=creditLabel();$('base').textContent=(orbit?'⌂ ОРБИТА ':'⌂ БАЗА ')+Math.round(baseDistance())+' м';$('slots').innerHTML=['Кирка',weapons[weaponIndex][0],'Гравизахват'].map((s,i)=>`<div class="slot ${tool===i+1?'active':''}">${i+1}<br>${s}</div>`).join('');$('hint').textContent=performance.now()<noticeUntil?notice:driving?'T — распылитель · V — выйти':baseDistance()<8?'E — снабжение и улучшения':water<1?'Нет воды — вернись на базу':'ЛКМ — инструмент · Shift — бег · Space — прыжок';$('flash').style.opacity=flight>0?Math.min(1,flight):Math.max(heat/150,(100-health)/125);halo.material.uniforms.fade.value=session?1-cooled/(N*N):Math.pow(1-coldFraction(),1.7);hudExtra.textContent=(orbit?'АСТЕРОИДНАЯ БАЗА':'СОЛНЕЧНАЯ ПОВЕРХНОСТЬ')+'  /  СКЛАД: '+Math.floor(stock)+' л  /  '+(heat>75?'КРИТИЧЕСКИЙ ПЕРЕГРЕВ':heat>30?'ТЕРМИЧЕСКИЙ УРОН':'СИСТЕМЫ В НОРМЕ');hudExtra.style.color=heat>30?'#ff8b55':'#a7eaff';guide();soloSignals();if(playing&&down&&performance.now()>soundAt){soundAt=performance.now()+350;sound()}renderer.render(scene,camera)}
+session=JSON.parse(sessionStorage.arcTestLaunch||'null');sessionStorage.removeItem('arcTestLaunch')
+initialize();setup17();applyRoute();for(let o of rocks){o.position.y+=surfaceY(o.position.x,o.position.z);o.home=o.position.clone()}car.position.y=surfaceY(car.position.x,car.position.z);resetSurface();relativeStar.position.copy(center);moveStar(0,true);if(finalWon)victory();if($("homeSun"))drawHome=makeTitleScene();frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
